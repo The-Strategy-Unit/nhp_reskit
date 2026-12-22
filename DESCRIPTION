@@ -52,5 +52,5 @@ Suggests:
     readr,
     testthat (>= 3.0.0),
     withr
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 VignetteBuilder: quarto
