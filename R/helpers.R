@@ -233,7 +233,11 @@ get_tpma_label_lookup <- function() {
     dplyr::filter(dplyr::if_any("active_to", is.na)) |>
     dplyr::select(!"active_to") |>
     dplyr::mutate(
-      tpma_label = glue::glue("{tpma_name} ({tpma_subtype})"),
+      tpma_label = dplyr::if_else(
+        is.na(tpma_subtype),
+        tpma_name,
+        glue::glue("{tpma_name} ({tpma_subtype})")
+      ),
       dplyr::across("tpma_type", \(x) tolower(sub(" ", "_", x))),
       dplyr::across("activity_type", convert_activity_type),
       .keep = "unused"
